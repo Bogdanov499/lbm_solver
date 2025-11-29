@@ -1,0 +1,34 @@
+# Build directories
+build/
+cmake-build-*/
+*.o
+*.a
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Executables
+*.out
+*.exe
+
+# Output files
+*.vtk
+*.vtu
+*.h5
+*.hdf5
+output/
+results/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# MacOS
+.DS_Store
+

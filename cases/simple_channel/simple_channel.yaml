@@ -1,0 +1,47 @@
+# Конфигурация задачи: Простое течение в канале
+# Для тестирования и отладки
+
+simulation:
+  name: "Simple_Channel"
+  max_steps: 500
+  output_interval: 50
+  output_dir: "./output/simple_channel"
+
+domain:
+  size: [100, 40, 3]
+
+lattice:
+  type: "D3Q19"
+
+physics:
+  model: "NavierStokesIsothermal"
+  viscosity: 0.1
+
+initial_conditions:
+  density: 1.0
+  velocity: [0.01, 0.0, 0.0]
+
+geometry:
+  objects:
+    # Верхняя и нижняя стенки
+    - type: "walls"
+      boundaries: ["y_min", "y_max"]
+      node_type: "solid"
+
+boundary_conditions:
+  # Вход потока
+  - type: "ZouHe"
+    location: "x_min"
+    bc_type: "velocity_inlet"
+    velocity: [0.01, 0.0, 0.0]
+  
+  # Выход потока
+  - type: "ZouHe"
+    location: "x_max"
+    bc_type: "pressure_outlet"
+    density: 1.0
+  
+  # Bounce-back на стенках
+  - type: "BounceBack"
+    apply_to: "solid"
+

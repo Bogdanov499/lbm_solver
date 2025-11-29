@@ -1,0 +1,54 @@
+ды# Конфигурация задачи: Обтекание цилиндра
+# LBM Solver Configuration File
+
+simulation:
+  name: "Cylinder_Flow"
+  max_steps: 1000
+  output_interval: 50
+  output_dir: "./output/cylinder_flow"
+
+domain:
+  size: [200, 80, 3]  # [Nx, Ny, Nz]
+
+lattice:
+  type: "D3Q19"  # или "D3Q27"
+
+physics:
+  model: "NavierStokesIsothermal"
+  viscosity: 0.2
+
+initial_conditions:
+  density: 1.0
+  velocity: [0.01, 0.0, 0.0]  # [ux, uy, uz]
+
+geometry:
+  objects:
+    # Цилиндр в центре
+    - type: "cylinder"
+      center: [60.0, 40.0, 1.5]
+      radius: 8.0
+      axis: 2  # 0=X, 1=Y, 2=Z
+      node_type: "solid"
+    
+    # Верхняя и нижняя стенки
+    - type: "walls"
+      boundaries: ["y_min", "y_max"]
+      node_type: "solid"
+
+boundary_conditions:
+  # Вход потока (слева)
+  - type: "ZouHe"
+    location: "x_min"
+    bc_type: "velocity_inlet"
+    velocity: [0.01, 0.0, 0.0]
+  
+  # Выход потока (справа)
+  - type: "ZouHe"
+    location: "x_max"
+    bc_type: "pressure_outlet"
+    density: 1.0
+  
+  # Bounce-back на всех твердых узлах
+  - type: "BounceBack"
+    apply_to: "solid"
+
